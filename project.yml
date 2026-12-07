@@ -1,0 +1,51 @@
+name: Debited
+options:
+  bundleIdPrefix: com.example
+  deploymentTarget:
+    iOS: "15.0"
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  Debited:
+    type: application
+    platform: iOS
+    sources: [Debited]
+    info:
+      path: Debited/Info.plist
+      properties:
+        CFBundleDisplayName: "debited."
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        CFBundleURLTypes:
+          - CFBundleURLName: com.example.sampathsms
+            CFBundleURLSchemes: [debited]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sampathsms
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        # The framework is missing on iOS 15, so the app must be able to start without it.
+        OTHER_LDFLAGS: "$(inherited) -weak_framework AppIntents"
+  DebitedTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [DebitedTests]
+    dependencies:
+      - target: Debited
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.sampathsms.tests
+schemes:
+  Debited:
+    build:
+      targets:
+        Debited: all
+        DebitedTests: [test]
+    test:
+      targets: [DebitedTests]
